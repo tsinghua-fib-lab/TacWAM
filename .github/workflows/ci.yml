@@ -1,0 +1,52 @@
+name: CPU checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11"]
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      ACCELERATE_USE_CPU: "true"
+      OMP_NUM_THREADS: "2"
+      HF_HUB_OFFLINE: "1"
+      TACWAM_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[dev]'
+          python -m pip check
+      - name: Lint and citation
+        run: |
+          ruff check src scripts examples tests
+          ruff format --check src scripts examples tests
+          cffconvert --validate
+      - name: Tests and standalone example
+        run: |
+          python -m pytest -q
+          python scripts/smoke_test.py
+      - name: Compose configurations
+        run: |
+          python scripts/train.py --config-name=train_saf --cfg job
+          python scripts/train.py --config-name=train_tacwam --cfg job
+          python scripts/infer.py --cfg job
+          for variant in no_history no_history_attn_at no_history_attn_vt; do
+            python scripts/train.py --config-name=train_tacwam ablation=$variant --cfg job
+            python scripts/infer.py ablation=$variant --cfg job
+          done
+      - name: Build distributions
+        run: python -m build

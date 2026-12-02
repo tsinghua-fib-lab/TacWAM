@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tacwam"
+version = "0.1.0"
+authors = [{name = "TacWAM Authors"}]
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md", "LICENSES/*"]
+description = "TacWAM models, two-stage training, inference and paper ablations"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+  "torch>=2.7.1,<2.11",
+  "accelerate==1.12.0",
+  "einops==0.8.1",
+  "ftfy>=6.2,<7",
+  "huggingface-hub>=0.26,<1",
+  "hydra-core==1.3.2",
+  "modelscope==1.34.0",
+  "numpy==1.26.4",
+  "pillow>=10.0",
+  "regex>=2024.0",
+  "rich>=13.0",
+  "safetensors==0.5.3",
+  "sentencepiece>=0.2,<0.3",
+  "transformers[sentencepiece]==4.49.0",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+distributed = ["deepspeed==0.18.5"]
+dev = ["pytest>=8", "ruff>=0.14", "build>=1.2", "cffconvert==2.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tacwam*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

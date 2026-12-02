@@ -1,0 +1,7 @@
+# @package _global_
+# w/o History + Attn-AT: actions read the full tactile sequence.
+defaults:
+  - no_history
+  - _self_
+model:
+  variant: no_history_attn_at

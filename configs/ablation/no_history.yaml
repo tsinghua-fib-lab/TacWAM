@@ -1,0 +1,6 @@
+# @package _global_
+# w/o History: zero history context and no contact-event objective.
+model:
+  variant: no_history
+  loss:
+    lambda_contact: 0.0

@@ -1,0 +1,16 @@
+_target_: tacwam.runtime.create_saf_model
+model_id: Wan-AI/Wan2.2-TI2V-5B
+redirect_common_files: true
+e_step:
+  z_ctrl_dim: 128
+  rectify_latent_dim: 48
+  force_latent_dim: 32
+  flow_latent_dim: 32
+  fused_dim: 64
+r_tac:
+  z_ctrl_dim: 128
+  hidden_dim: 256
+loss:
+  lambda_force: 1.0
+  lambda_resultant: 1.5
+  lambda_flow: 1.0

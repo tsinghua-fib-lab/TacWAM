@@ -1,0 +1,25 @@
+defaults:
+  - model: tacwam
+  - _self_
+  - ablation: null
+stage1_checkpoint: ???
+checkpoint: ???
+input: ???
+output: outputs/prediction.pt
+device: cuda
+mixed_precision: bf16
+action_horizon: 32
+num_inference_steps: 20
+sigma_shift: 5.0
+seed: 42
+tiled: false
+action_backbone: null
+model:
+  skip_dit_load_from_pretrain: true
+  mot_checkpoint_mixed_attn: false
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

@@ -1,0 +1,7 @@
+# @package _global_
+# w/o History + Attn-VT: Attn-AT plus bidirectional video/tactile attention.
+defaults:
+  - no_history_attn_at
+  - _self_
+model:
+  variant: no_history_attn_vt

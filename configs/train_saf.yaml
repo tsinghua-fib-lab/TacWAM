@@ -1,0 +1,29 @@
+defaults:
+  - model: saf
+  - _self_
+stage_name: saf
+batch_size: 32
+gradient_accumulation_steps: 1
+output_dir: outputs/${stage_name}/${now:%Y-%m-%d_%H-%M-%S}
+# Dataset class or factory returning an unsharded DataLoader.
+data:
+  _target_: ???
+num_workers: 2
+learning_rate: 1.0e-4
+weight_decay: 1.0e-2
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+num_epochs: 20
+max_steps: null
+mixed_precision: bf16
+max_grad_norm: 1.0
+seed: 42
+log_every: 10
+save_every: 5000
+resume: null
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: .
+  output_subdir: null

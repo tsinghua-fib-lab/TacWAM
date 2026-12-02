@@ -1,0 +1,83 @@
+_target_: tacwam.runtime.create_tacwam
+variant: full
+model_id: Wan-AI/Wan2.2-TI2V-5B
+tokenizer_model_id: Wan-AI/Wan2.1-T2V-1.3B
+tokenizer_max_len: 128
+load_text_encoder: true
+proprio_dim: 7
+redirect_common_files: true
+mot_checkpoint_mixed_attn: true
+stage1_teacher_checkpoint_path: ${stage1_checkpoint}
+action_dit_pretrained_path: ${action_backbone}
+tactile_dit_pretrained_path: ${action_backbone}
+skip_dit_load_from_pretrain: false
+stage1_e_step_config:
+  z_ctrl_dim: 128
+  rectify_latent_dim: 48
+  force_latent_dim: 32
+  flow_latent_dim: 32
+  fused_dim: 64
+stage1_r_tac_config:
+  z_ctrl_dim: 128
+  hidden_dim: 256
+video_dit_config:
+  patch_size:
+  - 1
+  - 2
+  - 2
+  in_dim: 48
+  hidden_dim: 3072
+  ffn_dim: 14336
+  freq_dim: 256
+  text_dim: 4096
+  out_dim: 48
+  num_heads: 24
+  attn_head_dim: 128
+  num_layers: 30
+  eps: 1.0e-06
+  use_gradient_checkpointing: ${model.mot_checkpoint_mixed_attn}
+action_dit_config:
+  action_dim: 7
+  hidden_dim: 1024
+  ffn_dim: 4096
+  num_heads: 24
+  attn_head_dim: 128
+  num_layers: 30
+  text_dim: 4096
+  freq_dim: 256
+  eps: 1.0e-06
+  use_gradient_checkpointing: ${model.mot_checkpoint_mixed_attn}
+tactile_dit_config:
+  tactile_dim: 128
+  hidden_dim: 1024
+  ffn_dim: 4096
+  num_heads: 24
+  attn_head_dim: 128
+  num_layers: 30
+  text_dim: 4096
+  freq_dim: 256
+  eps: 1.0e-06
+  history_global_dim: 256
+  use_gradient_checkpointing: ${model.mot_checkpoint_mixed_attn}
+tactile_history_encoder_config:
+  input_dim: 128
+  hidden_dim: 256
+  history_global_dim: 256
+  num_layers: 3
+  conv_kernel_size: 3
+  contact_event_dim: 6
+video_scheduler:
+  train_shift: 5.0
+  num_train_timesteps: 1000
+action_scheduler:
+  train_shift: 5.0
+  num_train_timesteps: 1000
+tactile_scheduler:
+  train_shift: 5.0
+  num_train_timesteps: 1000
+loss:
+  lambda_video: 1.0
+  lambda_action: 1.0
+  lambda_ctrl: 1.0
+  lambda_tac_targets: 0.5
+  lambda_contact: 0.1

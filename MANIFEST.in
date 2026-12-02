@@ -1,0 +1,6 @@
+include README.md CITATION.cff NOTICE.md LICENSE
+recursive-include LICENSES *
+recursive-include configs *.yaml *.json
+recursive-include scripts *.py *.sh
+recursive-include examples *.py
+recursive-include tests *.py

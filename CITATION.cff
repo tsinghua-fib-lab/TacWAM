@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use TacWAM in your work, please cite this software."
+type: software
+title: "TacWAM: Anchor-Guided World Action Model with Mechanics-Aware Tactile Prediction"
+authors:
+  - name: "TacWAM Authors"
+version: 0.1.0
+license:
+  - MIT
+  - Apache-2.0
+abstract: >-
+  Models, two-stage training, chunked inference and three paper ablations
+  for tactile-augmented world action modeling.
